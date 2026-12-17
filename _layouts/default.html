@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="{{ '/' | relative_url }}">Hey man, <span>say man.</span></a>
+  <nav>
+    <a href="{{ '/' | relative_url }}">Stories</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+  </nav>
+</header>
+<main>
+{{ content }}
+</main>
+<footer>
+  <p>{{ site.title }}. Baltimore, Maryland.</p>
+</footer>
+</body>
+</html>

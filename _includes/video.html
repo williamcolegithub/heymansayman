@@ -1,0 +1,15 @@
+{%- comment -%}
+Cloudflare Stream video. Use in a story like this:
+  {% raw %}{% include video.html id="THE_VIDEO_ID" title="What the video shows" caption="Optional line under it" %}{% endraw %}
+{%- endcomment -%}
+{%- if site.stream_customer_code and site.stream_customer_code != "" -%}
+  {%- assign stream_host = "https://customer-" | append: site.stream_customer_code | append: ".cloudflarestream.com/" | append: include.id | append: "/iframe" -%}
+{%- else -%}
+  {%- assign stream_host = "https://iframe.videodelivery.net/" | append: include.id -%}
+{%- endif -%}
+<figure class="video">
+  <div class="frame">
+    <iframe src="{{ stream_host }}?primaryColor=%23ef6b4a&letterboxColor=transparent" title="{{ include.title | default: 'Video' | escape }}" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>

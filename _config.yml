@@ -5,3 +5,8 @@ url: https://heymansayman.org
 permalink: /:year/:month/:title/
 markdown: kramdown
 exclude: [README.md]
+
+# Cloudflare Stream. The code is the part between "customer-" and
+# ".cloudflarestream.com" in any video's embed link. Leave blank to use the
+# older shared player address.
+stream_customer_code: ""

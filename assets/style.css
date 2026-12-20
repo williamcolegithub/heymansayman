@@ -172,6 +172,12 @@ footer small { display: block; font-family: var(--type); font-size: .9rem; margi
 @media (min-width: 46rem) { .shop .item { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
 .shop .ride { justify-self: start; max-width: 34rem; margin: -1rem 0 0; font-family: var(--loud); text-transform: uppercase; font-size: clamp(1.1rem, 3.6vw, 1.45rem); line-height: 1.15; letter-spacing: .03em; background: var(--tape); color: var(--ink); padding: .5rem .9rem .35rem; transform: rotate(.8deg); box-shadow: 5px 5px 0 var(--fg); }
 .shop .buy:focus-visible, .cart button:focus-visible, .cart a:focus-visible { outline: 4px solid var(--tape); outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); }
+/* sold out item */
+.shop .pic { position: relative; }
+.shop .gone img { filter: grayscale(1) contrast(1.1); opacity: .8; }
+.shop .stamp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); font-family: var(--loud); font-weight: 400; text-transform: uppercase; white-space: nowrap; font-size: clamp(3rem, 11vw, 5.5rem); line-height: 1; letter-spacing: .04em; color: var(--hot); background: var(--paper); border: 8px solid var(--hot); padding: .12em .3em .02em; box-shadow: 8px 8px 0 var(--ink); }
+.shop .gone .price { text-decoration: line-through; text-decoration-thickness: 4px; text-decoration-color: var(--hot); }
+.shop .nobuy { display: inline-block; font-family: var(--loud); text-transform: uppercase; font-size: 1.15rem; letter-spacing: .04em; color: var(--dim); border: 3px dashed var(--dim); padding: .5rem .8rem .35rem; cursor: not-allowed; }
 /* cart: sticks to the bottom, always open */
 .cart { position: sticky; bottom: .75rem; z-index: 40; margin: 0 -.25rem; background: var(--ink); color: var(--paper); border: 4px solid var(--ink); outline: 3px solid var(--paper); box-shadow: 7px 7px 0 var(--hot); transform: rotate(-.4deg); font-family: var(--loud); text-transform: uppercase; letter-spacing: .03em; }
 .cart[hidden] { display: none; }
@@ -218,3 +224,23 @@ footer small { display: block; font-family: var(--type); font-size: .9rem; margi
   .cart-acts { margin-top: .55rem; }
   .cart-go.big { font-size: 1.3rem; padding: .45rem .9rem .3rem; }
 }
+
+/* music box */
+.boom { position: fixed; left: .75rem; bottom: .75rem; z-index: 45; width: max-content; max-width: calc(100vw - 1.5rem); background: var(--ink); color: var(--paper); border: 4px solid var(--ink); outline: 3px solid var(--paper); box-shadow: 6px 6px 0 var(--hot); transform: rotate(-1deg); font-family: var(--loud); text-transform: uppercase; letter-spacing: .04em; }
+.boom.on { width: 17rem; }
+.boom-vid { aspect-ratio: 16 / 9; background: #000; }
+.boom-vid[hidden] { display: none; }
+.boom-vid iframe { display: block; width: 100%; height: 100%; border: 0; }
+.boom-bar { display: flex; align-items: stretch; gap: 0; margin: 0; }
+.boom-bar span { flex: 1; min-width: 0; padding: .45rem .6rem .3rem; font-family: var(--type); text-transform: none; letter-spacing: 0; font-size: .8rem; line-height: 1.2; color: var(--tape); }
+.boom-bar span[hidden], .boom button[hidden] { display: none; }
+.boom button { font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer; border: 0; background: var(--hot); color: #fff; font-size: 1rem; padding: .5rem .8rem .35rem; }
+.boom button small { display: block; font-family: var(--type); font-size: .72rem; text-transform: none; letter-spacing: 0; color: var(--tape); }
+.boom #boom-mute { background: var(--tape); color: var(--ink); }
+.boom #boom-off { background: var(--paper); color: var(--ink); }
+.boom button:hover { background: var(--paper); color: var(--ink); }
+.boom button:focus-visible { outline: 4px solid var(--tape); outline-offset: 2px; }
+@media (max-width: 46rem) { body:has(.cart:not([hidden])) .boom { bottom: auto; top: .6rem; left: auto; right: .6rem; } }
+@media (prefers-color-scheme: dark) { .boom { background: #000; border-color: #000; outline-color: var(--fg); } }
+@media (max-width: 46rem) { .boom.on { width: 13rem; } .boom-bar span { font-size: .72rem; padding: .35rem .45rem .2rem; } .boom button { font-size: .9rem; padding: .4rem .6rem .25rem; } }
+footer { padding-bottom: 4.5rem; }

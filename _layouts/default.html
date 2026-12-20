@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=9">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=10">
 </head>
 <body>
 <header class="top">
@@ -39,6 +39,48 @@
   <small>Made in Baltimore, Maryland.</small>
   </div>
 </footer>
+<div class="boom" id="boom">
+  <div class="boom-vid" id="boom-vid" hidden></div>
+  <p class="boom-bar">
+    <button type="button" id="boom-play">&#9654; Play<small>dead prez, "Hip Hop"</small></button>
+    <span id="boom-now" hidden>dead prez<br>"Hip Hop"</span>
+    <button type="button" id="boom-mute" hidden aria-pressed="false">Mute</button>
+    <button type="button" id="boom-off" hidden aria-label="Turn the music off">X</button>
+  </p>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("boom"), vid = document.getElementById("boom-vid");
+  var play = document.getElementById("boom-play"), now = document.getElementById("boom-now");
+  var mute = document.getElementById("boom-mute"), off = document.getElementById("boom-off");
+  if (!box) return;
+  var frame = null, muted = false;
+  function tell(func) {
+    if (frame && frame.contentWindow) frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), "https://www.youtube-nocookie.com");
+  }
+  function show(on) {
+    box.classList.toggle("on", on);
+    vid.hidden = !on; now.hidden = !on; mute.hidden = !on; off.hidden = !on; play.hidden = on;
+  }
+  play.addEventListener("click", function () {
+    frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/oiusDE0KND8?autoplay=1&enablejsapi=1&playsinline=1&rel=0";
+    frame.title = "dead prez, Hip Hop, the official video";
+    frame.allow = "autoplay; encrypted-media";
+    vid.appendChild(frame);
+    muted = false; mute.textContent = "Mute"; mute.setAttribute("aria-pressed", "false");
+    show(true); mute.focus();
+  });
+  mute.addEventListener("click", function () {
+    muted = !muted; tell(muted ? "mute" : "unMute");
+    mute.textContent = muted ? "Unmute" : "Mute"; mute.setAttribute("aria-pressed", String(muted));
+  });
+  off.addEventListener("click", function () {
+    if (frame) vid.removeChild(frame);
+    frame = null; show(false); play.focus();
+  });
+})();
+</script>
 <script>
 (function () {
   var posts = [{% for post in site.posts %}"{{ post.url | relative_url }}"{% unless forloop.last %}, {% endunless %}{% endfor %}];

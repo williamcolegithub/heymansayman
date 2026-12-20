@@ -35,6 +35,18 @@ permalink: /merch/
       </p>
     </figcaption>
   </figure>
+  <figure class="item gone">
+    <div class="pic">
+      <img src="{{ '/assets/img/issue-1.jpg' | relative_url }}" alt="Print copy of Hey Man, Say Man Issue 1, with the SCUM billboard on the cover">
+      <b class="stamp">Sold out</b>
+    </div>
+    <figcaption>
+      <h2>Issue 1, on paper</h2>
+      <p class="price">$30</p>
+      <p>The whole issue, printed. Full color, magazine size, something to leave on the coffee table and scare your aunt with. None left right now. Come back.</p>
+      <p class="sizes"><span class="nobuy">Sold out</span></p>
+    </figcaption>
+  </figure>
   <aside class="cart" id="cart" hidden aria-label="Your cart">
     <div class="cart-bar">
       <p class="cart-head"><span class="cart-sum" aria-live="polite"></span></p>

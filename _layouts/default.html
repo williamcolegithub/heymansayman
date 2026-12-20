@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=2">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=3">
 </head>
 <body>
 <header class="top">
@@ -19,10 +19,14 @@
   <nav>
     <a href="{{ '/' | relative_url }}">Stories</a>
     <a href="{{ '/about/' | relative_url }}">About</a>
+    <a href="{{ '/' | relative_url }}" id="random">Random</a>
   </nav>
   </div>
 </header>
-<div class="strip" aria-hidden="true"><p>Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// Baltimore /// Obscure stuff /// Whatever else comes to mind /// Read it or don't /// </p></div>
+<div class="strip">
+  <b>Recently:</b>
+  <p class="roll">{% for post in site.posts limit: 6 %}<a href="{{ post.url | relative_url }}">{{ post.title }}</a><i>.:.</i>{% endfor %}<span aria-hidden="true">{% for n in (1..11) %}{% for post in site.posts limit: 6 %}<a tabindex="-1" href="{{ post.url | relative_url }}">{{ post.title }}</a><i>.:.</i>{% endfor %}{% endfor %}</span></p>
+</div>
 <main>
 {{ content }}
 </main>
@@ -32,5 +36,15 @@
   <small>Made in Baltimore, Maryland.</small>
   </div>
 </footer>
+<script>
+(function () {
+  var posts = [{% for post in site.posts %}"{{ post.url | relative_url }}"{% unless forloop.last %}, {% endunless %}{% endfor %}];
+  var link = document.getElementById("random");
+  if (!link || !posts.length) return;
+  var others = posts.filter(function (u) { return u !== location.pathname; });
+  var pool = others.length ? others : posts;
+  link.href = pool[Math.floor(Math.random() * pool.length)];
+})();
+</script>
 </body>
 </html>

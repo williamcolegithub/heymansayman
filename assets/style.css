@@ -158,6 +158,8 @@ footer small { display: block; font-family: var(--type); font-size: .9rem; margi
 
 /* merch */
 .shop { display: grid; gap: 2.5rem; padding-bottom: 2.5rem; }
+.shop .freeship { justify-self: start; font-family: var(--loud); text-transform: uppercase; font-size: clamp(1.5rem, 5vw, 2.3rem); line-height: 1.05; letter-spacing: .03em; background: var(--ink); color: #fff; padding: .55rem 1rem .4rem; margin: 0; transform: rotate(-1deg); box-shadow: 6px 6px 0 var(--hot); }
+.shop .freeship span { display: block; font-family: var(--type); text-transform: none; font-size: .95rem; letter-spacing: 0; color: var(--tape); margin-top: .25rem; }
 .shop .item { margin: 0; display: grid; gap: 1.5rem; align-items: center; }
 .shop .item img { margin: 0; width: 100%; box-shadow: 10px 10px 0 var(--fg); transform: rotate(-1.2deg); }
 .shop h2 { margin-top: 0; }

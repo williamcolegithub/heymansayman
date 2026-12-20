@@ -17,7 +17,7 @@ image_alt: Four street pictures in a grid. A red SCUM piece on a billboard, NAFT
   </figure>
   <figure>
     <img src="/assets/img/rlong.jpg" alt="RLONG in white and green on a red brick wall, next to a trash can." loading="lazy">
-    <figcaption>RLONG. Randy Long, all over Baltimore.</figcaption>
+    <figcaption>RLONG. Ricky Long, all over Baltimore.</figcaption>
   </figure>
   <figure class="wide">
     <img src="/assets/img/till-im-dead.jpg" alt="A skull drawn in white on the back of a black van, with the words till I'm dead." loading="lazy">

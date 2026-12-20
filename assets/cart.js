@@ -32,20 +32,24 @@
   function units() { return cart.reduce(function (n, l) { return n + l.q; }, 0); }
   function money(n) { return "$" + n; }
 
-  // One unit pays full price (a tee if any), every other unit gets its item's discount.
+  // One unit pays full price (a tee if any, first line of that kind).
+  // Every other unit gets its item's discount. Each line gets what it really costs.
   function price() {
-    var full = 0, off = 0, fullOff = 0, hasTee = false;
+    var hasTee = cart.some(function (l) { return items[cat[l.k].item].tee; });
+    var fullLine = null, total = 0, amts = {}, notes = {};
     cart.forEach(function (l) {
-      var c = cat[l.k];
-      full += c.price * l.q; off += c.off * l.q;
-      if (items[c.item].tee) hasTee = true;
+      var c = cat[l.k], low = c.price - c.off;
+      if (!fullLine && items[c.item].tee === hasTee) {
+        fullLine = l;
+        amts[l.k] = c.price + low * (l.q - 1);
+        notes[l.k] = l.q > 1 ? money(c.price) + ", then " + money(low) + " each" : "";
+      } else {
+        amts[l.k] = low * l.q;
+        notes[l.k] = money(low) + " each, rides along";
+      }
+      total += amts[l.k];
     });
-    cart.forEach(function (l) {
-      var c = cat[l.k];
-      if (items[c.item].tee === hasTee) fullOff = c.off;
-    });
-    if (!cart.length) return { total: 0, saved: 0 };
-    return { total: full - off + fullOff, saved: off - fullOff };
+    return { total: total, amts: amts, notes: notes };
   }
 
   function add(k) {
@@ -70,8 +74,8 @@
   }
 
   var sum = box.querySelector(".cart-sum"), list = box.querySelector(".cart-list"),
-      toggle = box.querySelector(".cart-toggle"), lines = box.querySelector(".cart-lines"),
-      saved = box.querySelector(".cart-saved"), total = box.querySelector(".cart-total"),
+      lines = box.querySelector(".cart-lines"),
+      total = box.querySelector(".cart-total"),
       gos = box.querySelectorAll(".cart-go"), msg = "";
 
   function say(t) { msg = t; render(); msg = ""; }
@@ -86,25 +90,24 @@
     var n = units(), p = price();
     box.hidden = !n;
     document.body.classList.toggle("has-cart", !!n);
-    if (!n) { setOpen(false); return; }
-    sum.textContent = msg || (n + (n === 1 ? " thing" : " things") + " \u00b7 " + money(p.total));
+    if (!n) return;
+    sum.textContent = msg || ("Your cart \u00b7 " + n + (n === 1 ? " thing" : " things"));
     lines.innerHTML = "";
     cart.forEach(function (l) {
       var c = cat[l.k], li = document.createElement("li");
       var nm = document.createElement("span"); nm.className = "cl-name";
       nm.textContent = c.name + " \u00b7 " + c.label;
+      if (p.notes[l.k]) { var nt = document.createElement("small"); nt.textContent = p.notes[l.k]; nm.appendChild(nt); }
       var q = document.createElement("span"); q.className = "cl-qty";
       var minus = btn("\u2212", "One less " + c.name + " " + c.label, function () { bump(l.k, -1); });
       var plus = btn("+", "One more " + c.name + " " + c.label, function () { bump(l.k, 1); });
       var num = document.createElement("b"); num.textContent = l.q;
       q.appendChild(minus); q.appendChild(num); q.appendChild(plus);
       var pr = document.createElement("span"); pr.className = "cl-price";
-      pr.textContent = money(c.price * l.q);
+      pr.textContent = money(p.amts[l.k]);
       li.appendChild(nm); li.appendChild(q); li.appendChild(pr);
       lines.appendChild(li);
     });
-    saved.hidden = !p.saved;
-    saved.textContent = "You saved " + money(p.saved) + " shipping it together";
     total.textContent = "Total " + money(p.total);
     Array.prototype.forEach.call(gos, function (a) { a.href = href(); });
     if (added) { box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump"); }
@@ -114,12 +117,6 @@
     b.type = "button"; b.textContent = t; b.setAttribute("aria-label", label);
     b.addEventListener("click", fn); return b;
   }
-  function setOpen(o) {
-    toggle.setAttribute("aria-expanded", o ? "true" : "false");
-    list.hidden = !o; box.classList.toggle("open", o);
-  }
-
-  toggle.addEventListener("click", function () { setOpen(list.hidden); });
   box.querySelector(".cart-empty").addEventListener("click", function () { cart = []; save(); render(); });
   Array.prototype.forEach.call(buttons, function (b) {
     b.setAttribute("role", "button");

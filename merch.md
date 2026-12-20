@@ -37,12 +37,10 @@ permalink: /merch/
   </figure>
   <aside class="cart" id="cart" hidden aria-label="Your cart">
     <div class="cart-bar">
-      <button type="button" class="cart-toggle" aria-expanded="false" aria-controls="cart-list"><span class="cart-sum" aria-live="polite"></span></button>
-      <a class="cart-go" href="#">Check out &raquo;</a>
+      <p class="cart-head"><span class="cart-sum" aria-live="polite"></span></p>
     </div>
-    <div class="cart-list" id="cart-list" hidden>
+    <div class="cart-list" id="cart-list">
       <ul class="cart-lines"></ul>
-      <p class="cart-saved"></p>
       <p class="cart-total"></p>
       <p class="cart-note">Free shipping. United States only.</p>
       <p class="cart-acts"><a class="cart-go big" href="#">Check out &raquo;</a> <button type="button" class="cart-empty">Empty it</button></p>

@@ -2,7 +2,7 @@
 layout: post
 title: SCUM, RLONG, till I'm dead
 section: Photos
-dek: A billboard, two walls, and the back of a van.
+dek: "Fuck you."
 image: /assets/img/collage.jpg
 image_alt: Four street pictures in a grid. A red SCUM piece on a billboard, NAFTA VS BRICS on a yellow wall, an RLONG throw-up on brick, and a skull drawn on a black van.
 ---

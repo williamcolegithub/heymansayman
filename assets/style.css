@@ -111,7 +111,4 @@ footer small { display: block; font-family: var(--type); font-size: .9rem; margi
 .gallery figcaption { position: relative; margin: -.6rem 0 0 .8rem; transform: rotate(-1.5deg); }
 .gallery.solo { grid-template-columns: 1fr; max-width: 34rem; }
 @media (min-width: 62rem) { .story .gallery { margin-right: -26rem; } .story .gallery.solo { margin-right: 0; } }
-.asks { margin: .5rem 0 3rem; }
-.asks p { font-family: var(--loud); text-transform: uppercase; font-size: clamp(1.7rem, 4.2vw, 3rem); line-height: 1.02; margin: 0 0 1.4rem; max-width: 22em; }
-.asks p:nth-child(even) { color: var(--hot); }
 @media (max-width: 30rem) { .gallery { grid-template-columns: 1fr; } .card { box-shadow: 6px 6px 0 var(--fg); } }

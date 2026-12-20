@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="A plain white t-shirt">
-<rect width="600" height="600" fill="#e3001b"/>
-<path d="M205 95 L95 150 L45 265 L130 300 L160 245 L160 520 L440 520 L440 245 L470 300 L555 265 L505 150 L395 95 C380 135 340 150 300 150 C260 150 220 135 205 95 Z" fill="#0c0c0c" transform="translate(14 14)"/>
-<path d="M205 95 L95 150 L45 265 L130 300 L160 245 L160 520 L440 520 L440 245 L470 300 L555 265 L505 150 L395 95 C380 135 340 150 300 150 C260 150 220 135 205 95 Z" fill="#fff" stroke="#0c0c0c" stroke-width="8" stroke-linejoin="round"/>
-<path d="M205 95 C225 118 262 128 300 128 C338 128 375 118 395 95" fill="none" stroke="#0c0c0c" stroke-width="6"/>
-</svg>

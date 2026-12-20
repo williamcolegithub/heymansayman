@@ -1,19 +1,13 @@
 ---
 layout: default
 ---
-<section class="masthead">
-  <h1>Hey man,<br><span>say man.</span></h1>
-  <p>{{ site.tagline }}</p>
+<section class="issue">
+  <div id="book" class="book" data-issue="{{ '/assets/issues/1.json' | relative_url }}"></div>
+  <div class="turn">
+    <button id="book-prev" type="button">&lt;&lt; Back</button>
+    <span id="book-count"></span>
+    <button id="book-next" type="button">Flip &gt;&gt;</button>
+  </div>
+  <noscript><p class="dek">The flip-through needs JavaScript. The <a href="{{ '/stories/' | relative_url }}">stories</a> work without it.</p></noscript>
 </section>
-<section class="stories">
-  {% for post in site.posts %}
-  <a class="card{% if forloop.first %} lead{% endif %}{% if post.image %} has-img{% endif %}" href="{{ post.url | relative_url }}">
-    {% if post.image %}<img class="card-img" src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}">{% endif %}
-    <div class="card-text">
-    <p class="kicker">{% if post.section %}{{ post.section }} · {% endif %}{{ post.date | date: "%B %-d, %Y" }}</p>
-    <h2>{{ post.title }}</h2>
-    <p class="dek">{{ post.dek | default: post.excerpt | strip_html | truncate: 180 }}</p>
-    </div>
-  </a>
-  {% endfor %}
-</section>
+<script src="{{ '/assets/issue.js' | relative_url }}?v=1"></script>

@@ -1,0 +1,13 @@
+{
+  "name": "Issue 1",
+  "pages": [
+    { "type": "cover", "img": "/assets/img/scum.jpg", "alt": "A red SCUM piece covering a billboard, behind power lines and a traffic light.", "note": "Issue 1 · December 2026 · Baltimore" },
+    { "type": "text", "big": "Fuck you.", "small": "SCUM, RLONG, till I'm dead." },
+    { "type": "photo", "img": "/assets/img/nafta-vs-brics.jpg", "alt": "NAFTA VS BRICS painted on a yellow wall.", "cap": "NAFTA vs BRICS." },
+    { "type": "photo", "img": "/assets/img/rlong.jpg", "alt": "An RLONG throw-up in white and green on a brick wall.", "cap": "RLONG. Ricky Long, all over Baltimore." },
+    { "type": "photo", "img": "/assets/img/till-im-dead.jpg", "alt": "A skull drawn on the back of a black van.", "cap": "Till I'm dead.", "fit": "contain" },
+    { "type": "photo", "img": "/assets/img/redacted.jpg", "alt": "A banner on a fence for a public artwork, tagged over.", "cap": "Redacted." },
+    { "type": "links", "links": [ ["Stories", "/stories/"], ["Merch", "/merch/"], ["Events", "/events/"] ] },
+    { "type": "back", "note": "Made in Baltimore, Maryland." }
+  ]
+}

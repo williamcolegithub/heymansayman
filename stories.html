@@ -1,0 +1,17 @@
+---
+layout: default
+title: Stories
+permalink: /stories/
+---
+<section class="stories">
+  {% for post in site.posts %}
+  <a class="card{% if forloop.first %} lead{% endif %}{% if post.image %} has-img{% endif %}" href="{{ post.url | relative_url }}">
+    {% if post.image %}<img class="card-img" src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}">{% endif %}
+    <div class="card-text">
+    <p class="kicker">{% if post.section %}{{ post.section }} · {% endif %}{{ post.date | date: "%B %-d, %Y" }}</p>
+    <h2>{{ post.title }}</h2>
+    <p class="dek">{{ post.dek | default: post.excerpt | strip_html | truncate: 180 }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</section>

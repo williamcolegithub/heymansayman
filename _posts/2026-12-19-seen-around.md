@@ -4,7 +4,7 @@ title: Seen around
 section: Photos
 dek: A billboard, two walls, and the back of a van.
 image: /assets/img/collage.jpg
-image_alt: Four street pictures in a grid. A red SCUM piece on a billboard, NAFTA VS BRICS on a yellow wall, a white and green throw-up on brick, and a skull drawn on a black van.
+image_alt: Four street pictures in a grid. A red SCUM piece on a billboard, NAFTA VS BRICS on a yellow wall, an RLONG throw-up on brick, and a skull drawn on a black van.
 ---
 <div class="gallery">
   <figure class="wide">
@@ -16,8 +16,8 @@ image_alt: Four street pictures in a grid. A red SCUM piece on a billboard, NAFT
     <figcaption>NAFTA vs BRICS.</figcaption>
   </figure>
   <figure>
-    <img src="/assets/img/brick-wall.jpg" alt="A white and green throw-up on a red brick wall, next to a trash can." loading="lazy">
-    <figcaption>White and green on brick.</figcaption>
+    <img src="/assets/img/rlong.jpg" alt="RLONG in white and green on a red brick wall, next to a trash can." loading="lazy">
+    <figcaption>RLONG. Randy Long, all over Baltimore.</figcaption>
   </figure>
   <figure class="wide">
     <img src="/assets/img/till-im-dead.jpg" alt="A skull drawn in white on the back of a black van, with the words till I'm dead." loading="lazy">

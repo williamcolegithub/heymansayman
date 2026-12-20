@@ -155,3 +155,13 @@ footer small { display: block; font-family: var(--type); font-size: .9rem; margi
 }
 @media (min-width: 56rem) and (prefers-color-scheme: dark) { .pg.back { box-shadow: -9px 9px 0 var(--hot); } }
 @media (prefers-reduced-motion: reduce) { .leaf, .book { transition: none; } }
+
+/* merch */
+.shop { display: grid; gap: 2.5rem; }
+.shop .item { margin: 0; display: grid; gap: 1.5rem; align-items: center; }
+.shop .item img { margin: 0; width: 100%; box-shadow: 10px 10px 0 var(--fg); transform: rotate(-1.2deg); }
+.shop h2 { margin-top: 0; }
+.shop .price { display: inline-block; font-family: var(--loud); font-size: 2.4rem; line-height: 1; background: var(--tape); color: var(--ink); padding: .3rem .7rem .15rem; margin: 0 0 1rem; transform: rotate(1.5deg); box-shadow: 3px 3px 0 var(--ink); }
+.shop .buy { display: inline-block; font-family: var(--loud); text-transform: uppercase; font-size: 1.6rem; letter-spacing: .04em; text-decoration: none; background: var(--hot); color: #fff; padding: .6rem 1.1rem .45rem; margin-top: .5rem; transform: rotate(-1.5deg); box-shadow: 5px 5px 0 var(--fg); }
+.shop .buy:hover { background: var(--fg); color: var(--bg); }
+@media (min-width: 46rem) { .shop .item { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
